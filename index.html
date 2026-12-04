@@ -49,6 +49,97 @@
   }
   [v-cloak] { display: none; }
 </style>
+<!-- Mobile responsive layout (layout only: no logic changes) -->
+<style>
+@media screen {
+  /* Use the visible height on phones so bottom buttons are not hidden behind the browser bar */
+  #app { height: 100dvh; }
+  #productModal > div, #receiptModal > div, #returnModal > div { max-height: 90dvh; }
+  #categoryModal > div { max-height: 85dvh; }
+}
+
+/* Products / Sales toolbars: wrap instead of overflowing */
+@media screen and (min-width: 640px) and (max-width: 1279px) {
+  #view-products > div:first-child, #view-sales > div:first-child { flex-wrap: wrap; }
+  #prodSearch, #salesSearch { flex: 1 1 14rem; min-width: 0; }
+}
+
+/* Phones and small tablets */
+@media screen and (max-width: 1023px) {
+  #app header { flex-wrap: wrap; }
+  #app header > div:last-child { flex-wrap: wrap; justify-content: flex-end; }
+  #app header > div:last-child > button, #pageTitle { white-space: nowrap; }
+  #posSearch { min-width: 0; }
+  /* POS: products on top, cart below, page scrolls */
+  #view-pos { height: auto; grid-template-columns: minmax(0, 1fr); }
+  #view-pos > div { min-width: 0; }
+  #posGrid { flex: none; max-height: max(46dvh, 16rem); grid-auto-rows: max-content; }
+  #cartItems { flex: none; }
+
+  /* Sales History: each sale becomes a card so all action buttons are visible */
+  #view-sales table, #salesTableBody { display: block; width: 100%; }
+  #view-sales thead { display: none; }
+  #salesTableBody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .75rem; padding: .75rem; }
+  #salesTableBody td { display: block; padding: 0; min-width: 0; overflow-wrap: anywhere; }
+  #salesTableBody td:nth-child(1) { grid-column: 1; grid-row: 1; }
+  #salesTableBody td:nth-child(4) { grid-column: 2; grid-row: 1; text-align: right; }
+  #salesTableBody td:nth-child(2), #salesTableBody td:nth-child(3) { grid-column: 1 / -1; }
+  #salesTableBody td:nth-child(5) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .375rem; white-space: normal; margin-top: .375rem; }
+  #salesTableBody td:nth-child(5) button { margin: 0; padding: .55rem .15rem; }
+}
+
+/* Tablets: keep header buttons on one line (the clock may wrap) */
+@media screen and (min-width: 640px) and (max-width: 1023px) {
+  #app header > div:last-child { flex-wrap: nowrap; margin-left: auto; }
+}
+
+/* Phones */
+@media screen and (max-width: 639px) {
+  /* Top bar: two rows so New Sale and Sign Out stay on screen */
+  #app header { flex-wrap: wrap; gap: .5rem; padding: .5rem .75rem; }
+  #app header > div:last-child { width: 100%; margin-left: 0; }
+  #loggedInUserLabel { margin-right: auto; }
+  #app main { padding: .75rem; }
+
+  /* POS search: category filter moves to its own row */
+  #view-pos > div:first-child > div:first-child { padding: .75rem; }
+  #view-pos > div:first-child > div:first-child > div { flex-wrap: wrap; }
+  #posCategoryFilter { flex: 1 1 100%; min-width: 0; }
+
+  /* POS product cards: compact, 3 per row */
+  #posGrid { padding: .5rem; gap: .5rem; }
+  .pos-product-btn { min-width: 0; padding: .375rem; }
+  .pos-product-btn > div:first-child { height: 4rem; margin-bottom: .375rem; }
+  .pos-product-btn > p:nth-of-type(1) { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; min-height: 2.5em; overflow-wrap: anywhere; }
+  .pos-product-btn > p:nth-of-type(2) { font-size: 11px; overflow-wrap: anywhere; }
+
+  /* Cart rows: name on its own line, larger touch buttons */
+  #cartItems > div { flex-wrap: wrap; }
+  #cartItems > div > div:first-child { flex-basis: 100%; }
+  #cartItems > div > p { margin-left: auto; width: auto; font-size: .875rem; }
+  .qty-dec-btn, .qty-inc-btn { width: 2.25rem; height: 2.25rem; }
+  .remove-item-btn { width: 2.25rem; height: 2.25rem; }
+}
+
+/* Products tab: compact cards, 3 per row */
+@media screen and (max-width: 1023px) {
+  #productsGrid { gap: .5rem; }
+  #productsGrid > div { min-width: 0; padding: .375rem; }
+  #productsGrid > div > div:first-child { height: 4.5rem; margin-bottom: .375rem; }
+  #productsGrid > div > p:nth-of-type(1) { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; min-height: 2.5em; font-size: .75rem; overflow-wrap: anywhere; }
+  #productsGrid > div > p:nth-of-type(2) { font-size: 10px; line-height: 1.3; margin-bottom: .25rem; overflow-wrap: anywhere; }
+  #productsGrid > div > div:nth-of-type(2) { flex-direction: column; align-items: flex-start; font-size: 11px; margin-top: auto; overflow-wrap: anywhere; }
+  #productsGrid > div > div:nth-of-type(2) > span:last-child { font-size: 10px; }
+  #productsGrid > div > div:last-child { flex-direction: column; gap: .25rem; margin-top: .375rem; }
+  .edit-prod-btn, .del-prod-btn { flex: none; width: 100%; white-space: nowrap; }
+}
+
+/* Very narrow phones */
+@media screen and (max-width: 359px) {
+  #app header > div:last-child { gap: .25rem; }
+  #app header > div:last-child > * { padding-left: .375rem; padding-right: .375rem; }
+}
+</style>
 </head>
 <body class="font-sans bg-gradient-to-br from-slate-100 via-slate-50 to-indigo-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300">
 
@@ -191,7 +282,7 @@
               </select>
             </div>
           </div>
-          <div id="posGrid" class="glass rounded-2xl p-4 shadow-xl flex-1 overflow-y-auto scrollbar-thin grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 content-start"></div>
+          <div id="posGrid" class="glass rounded-2xl p-4 shadow-xl flex-1 overflow-y-auto scrollbar-thin grid grid-cols-3 xl:grid-cols-4 gap-3 content-start"></div>
         </div>
 
         <div class="glass rounded-2xl shadow-xl flex flex-col min-h-0">
@@ -242,7 +333,7 @@
           <button id="manageCategoriesBtn" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-sm font-semibold transition">🏷️ Categories</button>
           <button id="addProductBtn" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-white text-sm font-semibold shadow-lg shadow-[var(--primary)]/30 hover:brightness-110 active:scale-95 transition">+ Add Product</button>
         </div>
-        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+        <div id="productsGrid" class="grid grid-cols-3 xl:grid-cols-4 gap-4"></div>
       </section>
 
       <!-- SALES HISTORY -->
